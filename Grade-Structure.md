@@ -63,3 +63,7 @@ grade item. The point value is what matters in the end, not the point hints.
 
 Section deductions affect the section score. Unlike point hints, they are
 always negative (always deductions).
+
+### Example
+
+For an example, see the [[YAML Format wiki page|YAML-Format]] ("grades" section of the YAML file).
