@@ -60,4 +60,4 @@ Also, each command's environment contains the following environmental variables:
 
 ### Example
 
-For an example, see the `YAML Format wiki page` ("commands" section of the YAML file).
+For an example, see the [[YAML Format wiki page|YAML-Format]] ("commands" section of the YAML file).
