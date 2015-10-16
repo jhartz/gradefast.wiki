@@ -21,7 +21,7 @@ A grade item is a dictionary with the following elements:
    extra points or losing points on this grade item. This assists the grader
    when determining the points. Each list item is a dictionary with a "name"
    _(string; **Markdown**)_ and a "value" amount _(int)_. To indicate losing
-   points, the value should be a negative number. _ **NOTE:** Unlike
+   points, the value should be a negative number. _**NOTE:** Unlike
    `section deductions` (below), these values are not used to calculate actual
    scores; they are only used for feedback._
 - `default points` _(int; optional)_ - The default amount of points. If not
@@ -43,7 +43,7 @@ A grade structure is a dictionary with the following elements:
    structures.
  - `section deductions` _(list; optional)_ - A list of reasons for points being
    deducted from this grade structure. Each list item is a dictionary with a
-   "name" _(string; **Markdown**)_ and a "minus" amount _(int)_. _ **NOTE:**
+   "name" _(string; **Markdown**)_ and a "minus" amount _(int)_. _**NOTE:**
    Unlike `point hints` above, these ARE used in both calculating the score AND
    feedback!_
  - `deduct percent if late` _(int; optional)_ - A value from `0` to `100` that
