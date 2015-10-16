@@ -14,15 +14,29 @@ A command item is a dictionary with the following elements:
    system's default shell)
  - `environment` _(dictionary; optional)_ - Environmental variables for this
    command
- - `diff` _(string; optional)_ - A file to compare the output of the command to
-   (either an absolute path or a path relative to the YAML file). _**NOTE:** If
-   `diff` is set, then all output for the command is buffered until the command
-   terminates! If the command requires input from the user, you will not be
-   able to enter it yourself._ (See `input` below.)
  - `input` _(string; optional)_ - Some input to use for stdin for the command.
    _**NOTE:** If `input` is set, you will not be able to provide program input
    through the terminal!_ One alternative is to use input redirection in
    `command` (depending on your shell).
+ - `diff` _(dictionary or string; optional)_ - Something to compare the output
+   of the command to. If a string is provided, it is used as the `file`
+   property in the dictionary. _**NOTE:** If `diff` is set, then all output for
+   the command is buffered until the command terminates! If the command
+   requires input from the user, you will not be able to enter it yourself._
+   (See `input` above for alternatives.)
+
+If `diff` is provided and is a dictionary, it should have the following
+properties. _Either `file` or `command` must be provided - **NOT BOTH!**_
+
+ - `file` _(string)_ - A file to compare the output of the command to (either
+   an absolute path or a path relative to the YAML file).
+ - `command` _(string)_ - A command to run whose output is compared with the
+   output of the "real" `command`. Like the "real" `command` (above), this is
+   run through either the "command shell" specified in the YAML file or the
+   system's default shell.
+ - `collapse whitespace` _(boolean; optional)_ - Whether to replace repeated
+   whitespace characters in lines with a single space before doing a diff.
+   May cause information loss if the whitespace in the output is important.
 
 ### Command Structure
 
