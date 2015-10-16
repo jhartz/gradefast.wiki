@@ -11,7 +11,7 @@ that *not all HTML is escaped*. This is marked below as: **Markdown**
 
 A grade item is a dictionary with the following elements:
 
- - `name` *(string; required; * ** *Markdown* ** *)* - The name of the grade item.
+ - `name` *(string; required; **Markdown**)* - The name of the grade item.
  - `disabled` *(boolean; optional)* - Whether this grade item is disabled by
    default.
  - `points` *(int; required)* - The amount of points that this grade item is
