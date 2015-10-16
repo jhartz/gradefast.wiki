@@ -57,3 +57,7 @@ Also, each command's environment contains the following environmental variables:
  - `SUBMISSION_NAME` - The name of the current submission.
  - `HELPER_DIRECTORY` - The path to the location of the YAML file (if started
    through `runyaml.py`)
+
+### Example
+
+For an example, see the `YAML Format wiki page` ("commands" section of the YAML file).
