@@ -97,7 +97,7 @@ grades:
 - name: Lab Attendance
   points: 5
 
-# This is a section that contains other grading items
+# This is a section (grade structure) that contains other grade items
 - name: Functionality
   deduct percent if late: 20
 
@@ -112,6 +112,7 @@ grades:
   - name: "Second test case failed"
     minus: 5
 
+  # Grades that are part of the "Functionality" section
   grades:
   - name: "Part 1: Class Design"
     points: 20
@@ -155,7 +156,10 @@ submissions:
 commands:
 - name: Test Opener
   command: echo "Hey, there!"
-- folder: ["^[A-Za-z]{3}[0-9]{4}$"]
+# The `folder: "."` triggers a folder listing and allows the grader
+# to choose a subfolder (if necessary) as the working directory
+# (allows for varying folder structures)
+- folder: "."
   environment:
     # Add an environmental variable to the environment for all these
     # sub-commands
@@ -170,9 +174,19 @@ commands:
   - name: Run PolyTest
     command: "java PolyTest"
     # Compare the output against this diff file
-    diff: "polytest-expected-output.txt"
+    diff:
+      file: "polytest-expected-output.txt"
+      collapse whitespace: yes
   - name: View Code
     command: "vim -p poly/stu/Poly{Eval,Derive,Root}.java"
+  # Run some more commands in a subfolder
+  # This regex is matched against the folders in the working
+  # directory and the first matching folder found is chosen
+  - folder: ["^test_[A-Za-z]{3}[0-9]{4}$"]
+    commands:
+    - name: Run test in subdirectory
+      command: >
+        javac MyTest.java && java MyTest
 - name: Test Closing
   command: "echo 'All done!'"
 
@@ -180,11 +194,8 @@ config:
   # Save file relative to the YAML file
   save file: "yaml test.data"
   # Parse commands using git bash (MinGW) rather than cmd
-  command shell: ["C:\\Program Files (x86)\\Git\\bin\\bash.exe", "-c", ~]
+  command shell: ["C:\\Program Files\\Git\\bin\\bash.exe", "-c", ~]
   # Open bash terminals instead of normal windows command prompts
-  terminal shell:
-  - "cmd"
-  - "/C"
-  - "start C:\\PROGRA~2\\Git\\bin\\bash.exe --login"
+  terminal shell: ["C:\\Program Files\\Git\\git-bash.exe"]
 
 ```
