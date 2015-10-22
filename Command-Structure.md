@@ -69,8 +69,8 @@ Also, each command's environment contains the following environmental variables:
  - `CURRENT_DIRECTORY` - The path to the subfolder of the submission's root
    directory that we are working out of.
  - `SUBMISSION_NAME` - The name of the current submission.
- - `HELPER_DIRECTORY` - The path to the location of the YAML file (if started
-   through `runyaml.py`)
+ - `SUPPORT_DIRECTORY` (or `HELPER_DIRECTORY`) - The path to the location of the
+   YAML file (if started through `runyaml.py`)
 
 ### Example
 
