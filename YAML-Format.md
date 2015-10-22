@@ -167,7 +167,7 @@ commands:
   commands:
   - name: Setup
     command: >
-      cp -R $HELPER_DIRECTORY/template . &&
+      cp -R "$SUPPORT_DIRECTORY/template" . &&
       mv Poly{String,Eval,Derive,Root}.java poly/stu/
   - name: Compile PolyTest
     command: "javac -Xlint PolyTest.java"
