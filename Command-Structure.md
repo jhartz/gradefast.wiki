@@ -14,6 +14,8 @@ A command item is a dictionary with the following elements:
    system's default shell)
  - `environment` _(dictionary; optional)_ - Environmental variables for this
    command
+ - `background` _(boolean; optional)_ - Whether to run this command in the
+   background (only used if both `input` and `diff` are not set).
  - `input` _(string; optional)_ - Some input to use for stdin for the command.
    _**NOTE:** If `input` is set, you will not be able to provide program input
    through the terminal!_ One alternative is to use input redirection in
