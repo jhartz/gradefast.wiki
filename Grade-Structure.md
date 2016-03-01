@@ -24,13 +24,13 @@ A grade item is a dictionary with the following elements:
    points, the value should be a negative number. _**NOTE:** Unlike
    `hints` in grade structures (below), these values are not used to calculate
    actual scores; they are only used for feedback._
-- `default points` _(int; optional)_ - The default amount of points. If not
-  provided, defaults to `points`.
-- `default comments` _(string; optional; **Markdown**)_ - Default comments for
-  this grade item. If not specified, defaults to `""`.
-- `note` or `notes` _(string; optional; **Markdown**)_ - Any notes for the
-  grader. These show up in the gradebook interface, but are never added to the
-  feedback that is meant for the owner of the submission.
+ - `default points` _(int; optional)_ - The default amount of points. If not
+   provided, defaults to `points`.
+ - `default comments` _(string; optional; **Markdown**)_ - Default comments for
+   this grade item. If not specified, defaults to `""`.
+ - `note` or `notes` _(string; optional; **Markdown**)_ - Any notes for the
+   grader. These show up in the gradebook interface, but are never added to the
+   feedback that is meant for the owner of the submission.
 
 ### Grade Structures
 
