@@ -11,20 +11,20 @@ module that actually parses YAML files is `runyaml.py`.
 Within this document, "list" refers to a YAML sequence collection (or array) and
 "dictionary" refers to a YAML mapping collection (or associative array).
 
-## Grades section
+## Grades
 
-The grades section is composed of a list of grade structures and grade items.
-This means that each item in this list represents either an actual section of
-the grade, or a collection of other grading items.
+The `grades` part of the YAML file is composed of a list of grade scores and
+grade sections. This means that each item in this list represents either an
+actual point value for the grade, or a collection of other grade items.
 
-Each grade structure and grade item is represented by a dictionary. For more
-on the format of these dictionaries, see [[Grade Structure]].
+Each grade section and grade score is represented by a dictionary. For more on
+the format of these dictionaries, see [[Grade Structure]].
 
-## Submissions section
+## Submissions
 
-The submissions section is composed of a list of submission folders. Each item
-represents a directory full of folders of submissions. Each is a dictionary
-with the following elements:
+The `submissions` part of the YAML file is composed of a list of submission
+folders. Each item represents a directory full of folders of submissions. Each
+is a dictionary with the following elements:
 
  - `path` _(string; required)_ - The path to the directory (either an absolute path
    or a path relative to the YAML file)
@@ -34,27 +34,27 @@ with the following elements:
  - `check zipfiles` _(boolean; optional)_ - Whether to check if any
    zipfiles in the directory also match `regex` (without the trailing
    `.zip`) and, if there isn't already a matching folder, extract the zipfiles.
- - `check files` _(list; optional; default: [])` - Whether to check if any
+ - `check files` _(list; optional; default: [])_ - Whether to check if any
    normal files in the directory also match `regex`. This should be a list of file
    extensions that are appended on to the end of `regex` to indicate files to look
    for. If matching files are found, they are *moved* to a folder that matches the
    name of the file, unless such a folder already exists.
 
-## Commands section
+## Commands
 
-The commands section is composed of a list of commands to run for each
-submission. Each item represents either a command item (i.e. an actual command to
-run) or a command structure (i.e. a list of other command items to run, possibly
-in a subfolder).
+The `commands` part of the YAML file is composed of a list of commands to run
+for each submission. Each item represents either a command item (i.e. an actual
+command to run) or a command structure (i.e. a list of other command items to
+run, possibly in a subfolder).
 
 Each command structure and command item is represented by a dictionary. For more
 on the format of these dictionaries, see [[Command Structure]].
 
-## Config section
+## Config
 
-This section has miscellaneous configuration options. Unlike the others, it is
-not a list, but rather just a dictionary. **It is _NOT_ required, and all
-properties are optional.**
+This section of the YAML file has miscellaneous configuration options. Unlike
+the others, it is not a list, but rather just a dictionary. **It is _NOT_
+required, and all properties are optional.**
 
 It can have any of these properties:
 
@@ -102,22 +102,22 @@ grades:
   deduct percent if late: 20
 
   # These deductions apply to this entire section
-  section deductions:
+  hints:
   - name: "Not enough test cases"
-    minus: 5
+    value: -5
   - name: "Not enough test cases"
-    minus: 10
+    value: -10
   - name: "First test case failed"
-    minus: 5
+    value: -5
   - name: "Second test case failed"
-    minus: 5
+    value: -5
 
   # Grades that are part of the "Functionality" section
   grades:
   - name: "Part 1: Class Design"
     points: 20
     # These point hints are used by the gradebook to try to assist you
-    point hints:
+    hints:
     - name: "Missing constructor"
       value: -5
     - name: "Private state not properly encapsulated"
@@ -130,7 +130,7 @@ grades:
       points: 10
       default points: 4
       # These point hints are positive to add to the default point value
-      point hints:
+      hints:
       - name: "[0] outputs 1.0"
         value: 3
       - name: "[1] is True"
