@@ -57,4 +57,5 @@ A grade section is a dictionary with the following elements:
 
 ### Example
 
-For an example, see the [[YAML Format wiki page|YAML-Format]] ("grades" section of the YAML file).
+For an example, see the [[YAML Configuration Format|YAML-Configuration-Format]] wiki page ("grades" section of
+the YAML file).
