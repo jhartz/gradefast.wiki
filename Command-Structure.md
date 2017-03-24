@@ -4,8 +4,8 @@ A "Command" in GradeFast represents a command or program to run on a user's subm
 
 **command item**: An actual command
 
-These objects are used in the [YAML configuration format](YAML-Format), and are also used in the GradeFast
-source code (see [commands.py](https://github.com/jhartz/gradefast/blob/master/gradefast/commands.py)).
+These objects are used in the [YAML configuration format](YAML-Configuration-Format), and are also used in the
+GradeFast source code (see [commands.py](https://github.com/jhartz/gradefast/blob/master/gradefast/commands.py)).
 
 ### Command Items
 
@@ -62,5 +62,5 @@ Also, each command's environment contains the following environmental variables:
 
 ### Example
 
-For an example, see the [[YAML Configuration Format wiki page|YAML-Format]] ("commands" section of the YAML
-configuration).
+For an example, see the [[YAML Configuration Format wiki page|YAML-Configuration-Format]] ("commands" section
+of the YAML configuration).
