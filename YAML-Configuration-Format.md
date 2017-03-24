@@ -129,31 +129,18 @@ grades:
   - name: Code Style
     points: 35
 
-submissions:
-  # The directory full of folders for each submission.
-- path: "C:\\Users\\Me\\Downloads\\Lab1 Download"
-  # The regular expression to match with the folders.
-  regex: "^[0-9]+-[0-9]+ - (.+) - .+$"
-  # If anything matching zip folder isn't unzipped, unzip it
-  check zipfiles: true
-  # If any loose .java files are lying around, move them into folders
-  check files: ["java"]
-
 commands:
 - name: Test Opener
   command: echo "Hey, there!"
-# The `folder: "."` triggers a folder listing and allows the grader
-# to choose a subfolder (if necessary) as the working directory
-# (allows for varying folder structures)
-- folder: "."
+
+- folder: src
   environment:
-    # Add an environmental variable to the environment for all these
-    # sub-commands
+    # Add an environment variable to the environment for all these sub-commands
     IN_PROJECT: my grading project
   commands:
   - name: Setup
     command: >
-      cp -R "$SUPPORT_DIRECTORY/template" . &&
+      cp -R "$CONFIG_DIRECTORY/template" . &&
       mv Poly{String,Eval,Derive,Root}.java poly/stu/
   - name: Compile PolyTest
     command: "javac -Xlint PolyTest.java"
@@ -166,8 +153,7 @@ commands:
   - name: View Code
     command: "vim -p poly/stu/Poly{Eval,Derive,Root}.java"
   # Run some more commands in a subfolder
-  # This regex is matched against the folders in the working
-  # directory and the first matching folder found is chosen
+  # This regex is matched against the folders in the working directory
   - folder: ["^test_[A-Za-z]{3}[0-9]{4}$"]
     commands:
     - name: Run test in subdirectory
@@ -177,6 +163,12 @@ commands:
   command: "echo 'All done!'"
 
 config:
+  # The regular expression to match with the folders.
+  submission regex: "^[0-9]+-[0-9]+ - (.+) - .+$"
+  # If anything matching zip folder isn't unzipped, unzip it
+  check zipfiles: true
+  # If any loose .java files are lying around, move them into folders
+  check file extensions: ["java"]
   # Save file relative to the YAML file
   save file: "yaml test.data"
   # Parse commands using git bash (MinGW) rather than cmd
