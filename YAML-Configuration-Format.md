@@ -1,76 +1,101 @@
-The most common way to run GradeFast is to define a YAML file that details how to grade each submission for a
-particular assignment.
+GradeFast uses a YAML configuration format to determine how to grade each submission for a particular assignment.
 
-The GradeFast YAML configuration format consists of 4 parts:
+On this page, "list" refers to a YAML sequence collection (or array) and "dictionary" refers to a YAML mapping collection (or associative array).
 
- - grades
- - submissions
- - commands
- - config
+The GradeFast YAML configuration format consists of 3 parts:
 
-Although this is all detailed here with references to the YAML configuration format, the only module that
-actually parses YAML files is `runyaml.py`.
+ - [`grades`](#Grades) - list
+ - [`commands`](#Commands) - list
+ - [`config`](#Config) - dictionary (optional)
 
-Within this document, "list" refers to a YAML sequence collection (or array) and "dictionary" refers to a YAML
-mapping collection (or associative array).
+When writing a YAML configuration file, **never use absolute file paths!** To keep your configuration file platform-agnostic, use relative file paths, and always use forward slashes (`/`), even on Windows. For more, see the [[FAQ]].
 
 ## Grades
 
-The `grades` part of the YAML configuration file is composed of a list of grade scores and grade sections. This
-means that each item in this list represents either an actual point value for the grade, or a collection of
-other grade items.
+The `grades` part of the YAML configuration file is composed of a list of grade scores and grade sections. This means that each item in this list represents either an actual point value for the grade, or a collection of other grade items.
 
-Each grade section and grade score is represented by a dictionary. For more on the format of these
-dictionaries, see [[Grade Structure]].
+Each grade section and grade score is represented by a dictionary. For more on the format of these dictionaries, see [[Grade Structure]].
 
 ## Commands
 
-The `commands` part of the YAML configuration file is composed of a list of commands to run for each
-submission. Each item represents either a command item (i.e. an actual command to run) or a command set
-(i.e. a list of other command items to run, possibly in a subfolder).
+The `commands` part of the YAML configuration file is composed of a list of commands to run for each submission. Each item represents either a command item (i.e. an actual command to run) or a command set (i.e. a list of other command items to run, possibly in a subfolder).
 
-Each command set and command item is represented by a dictionary. For more on the format of these
-dictionaries, see [[Command Structure]].
+Each command set and command item is represented by a dictionary. For more on the format of these dictionaries, see [[Command Structure]].
 
 ## Config
 
-This section of the YAML configuration file has miscellaneous configuration options. Unlike the others, it is
-not a list, but rather just a dictionary. **It is _NOT_ required, and all properties are optional.**
+This section of the YAML configuration file has miscellaneous configuration options. Unlike the others, it is not a list, but rather just a dictionary. **It is _NOT_ required, and all properties are optional.**
 
-It can have any of these properties:
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+</tr>
+</thead>
 
- - `submission regex` _(string)_ - A regular expression used to match submission folder/file names. The first
-   captured group (section in parenthesis) is used as the name of the submission. (When starting GradeFast,
-   you must choose a folder (or multiple folders) that contain the submissions you want to grade; this helps
-   ensure that you don't end up trying to grade `Thumbs.db` or `.DS_Store`, and allows your submissions to have
-   meaningful names.)
- - `check zipfiles` _(boolean; optional)_ - Whether to check if any zipfiles in the directory also match
-   `submission regex` (without the trailing `.zip`) and, if there isn't already a matching folder, extract the
-   zipfiles.
- - `check file extensions` _(list; optional; default: [])_ - Whether to check if any normal files in the
-   directory also match `submission regex`. This should be a list of file extensions that are appended on to
-   the end of `regex` to indicate files to look for. If matching files are found, they are *moved* to a folder
-   that matches the name of the file, unless such a folder already exists.
- - `save file` _(string)_ - The path to the file to save the grade data in. If the path is relative, it is
-   resolved relative to the YAML configuration file. If not provided, then no save file is created. This file
-   is also checked on startup to pick up where we left off (if possible). **NOTE: The contents of these save
-   files are parsed and created by Python's [pickle](https://docs.python.org/3/library/pickle.html) library.
-   _MALICIOUS FILES COULD RUN ARBITRARY CODE!_ Make sure that you trust a file before specifying it here.**
- - `shell command` _(list)_ - A command to run to execute the command items in the "command" section. (See
-   "Commands" below for format of list.) Within the list, a list item (i.e. argument) with a value of `null`
-   will be replaced with the shell command to execute.
- - `terminal command` _(list)_ - A command to run to open a terminal/command prompt window in a certain
-   directory. (See "Commands" below for format of list.) Within the list, a list item (i.e. argument) with a
-   value of `null` will be replaced with the path to open. Also, the current working directory will be set to
-   the directory to open.
+<tbody>
 
-### Commands in the Config section
+<tr>
+<td><code>submission regex</code></td>
+<td><i>string</i></td>
+<td>A regular expression used to match submission folder/file names
+    <ul>
+        <li>When starting GradeFast, you choose the folder(s) that contain the submissions you want
+            to grade</li>
+        <li>Only folder items that match this regex are used (so you don't end up grading
+            "Thumbs.db" or ".DS_Store" or "index.html")</li>
+        <li>The first capture group (section of the regex in parenthesis) is used as the name of
+            the submission</li>
+    </ul>
+</td>
+</tr>
 
-In the config section, commands (for "terminal shell" and "command shell") must be specified as lists. The
-first item is the program to run and the rest are arguments to the program.
+<tr>
+<td><code>check zipfiles</code></td>
+<td><i>boolean</i></td>
+<td>Whether to check if any zipfiles in the chosen folders also match <code>submission regex</code>
+    <ul>
+        <li>If the filename of a zipfile matches (without the trailing ".zip"), then it will be
+            extracted to a new folder with the same name</li>
+        <li>If a folder with that name already exists, then the zipfile will not be extracted</li>
+    </ul>
+</td>
+</tr>
 
-These commands also specify that a value of `null` should be used to indicate where the variable arg should be.
-Null can be indicated `null`, `Null`, `NULL`, or `~` in YAML.
+<tr>
+<td><code>check file extensions</code></td>
+<td><i>list</i></td>
+<td>Whether to check if any normal files in the chosen folders match <code>submission regex</code>
+    <ul>
+        <li>This property is a list of file extensions (e.g. <code>[py, java, c]</code>)</li>
+        <li>Each file extension on the list is "appended" onto <code>submission regex</code> to
+            find matching files</li>
+        <li>For any matching files, they are moved to a folder that matches the name of the file
+            (unless such a folder already exists).</li>
+    </ul>
+</td>
+</tr>
+
+<tr>
+<td><code>save file</code></td>
+<td><i>string</i></td>
+<td>The path to a file to save the grade data in, as we are processing it
+    <ul>
+        <li>This path is relative to the folder containing the YAML configuration file</li>
+        <li>If this is not provided, then no save file is created (so, if your machine crashed
+            while you're running GradeFast, you're SOL)</li>
+        <li>This path is checked on startup; if a save file already exists there, GradeFast will
+            use it so you can pick up grading where you left off</li>
+        <li>The save file is parsed by Python's
+            <a href="https://docs.python.org/3/library/pickle.html">pickle</a> library, which means
+            that <i>malicious save files could execute arbitrary code!</i></li>
+    </ul>
+</td>
+</tr>
+
+</tbody>
+</table>
 
 # Example
 
@@ -171,9 +196,5 @@ config:
   check file extensions: ["java"]
   # Save file relative to the YAML file
   save file: "yaml test.data"
-  # Parse commands using git bash (MinGW) rather than cmd
-  command shell: ["C:\\Program Files\\Git\\bin\\bash.exe", "-c", ~]
-  # Open bash terminals instead of normal windows command prompts
-  terminal shell: ["C:\\Program Files\\Git\\git-bash.exe"]
 
 ```
