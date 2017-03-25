@@ -9,7 +9,7 @@ This is implemented in [gradefast/gradebook/gradebook.py][gradebook.py], with a 
 
 ## GradeBook Client - The HTML/JavaScript web interface
 
-The gradebook client is implemented using [React]. All of its source code is in the [gradefast/gradebook/static/ folder][static].
+The gradebook client is implemented using [React]. All of its source code is in the [gradefast/gradebook/static/][static] folder.
 
 Each client is assigned a unique client ID, which the client knows from the start because it is written directly into its HTML (see the [client HTML template]).
 
