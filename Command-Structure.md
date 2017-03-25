@@ -24,14 +24,17 @@ A command item has the following properties:
    is provided, it is used as the `file` property in the dictionary (see below). This property is ignored for
    background commands.
 
-If `diff` is provided and is a dictionary, it should have the following properties. _Either `file` or `command`
-must be provided - **NOT BOTH!**_
+If `diff` is provided and is a dictionary, it should have the following properties. *One and only one* of `content`, `file`, `submission_file`, or `command` must be provided.
 
- - `file` _(string)_ - A file to compare the output of the command to (either an absolute path or a path
-   relative to the YAML configuration file).
+ - `content` _(string)_ - Content to compare the output of the command to.
+ - `file` _(string)_ - A file to compare the output of the command to (relative to the YAML configuration
+   file).
+ - `submission file` _(string)_ - A file to compare the output of the command to (relative to the current
+   directory that we are running the command in).
  - `command` _(string)_ - A command to run whose output is compared with the output of the "real" `command`.
    Like the "real" `command` (above), this is run through either the "command shell" specified in the YAML
    configuration file or the system's default shell.
+
  - `collapse whitespace` _(boolean; optional)_ - Whether to replace repeated whitespace characters in lines
    with a single space before doing a diff. May cause information loss if the whitespace in the output is
    important.
