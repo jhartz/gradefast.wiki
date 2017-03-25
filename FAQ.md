@@ -1,4 +1,4 @@
-## How does GradeFast handle path separators?
+### How does GradeFast handle path separators?
 
 To make GradeFast YAML configuration files more platform-agnostic, whenever specifying a file path, GradeFast expects **forward slashes** (`/`), NEVER backslashes (`\`), *even on Windows.*
 
