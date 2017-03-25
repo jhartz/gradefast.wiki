@@ -1,8 +1,6 @@
-## Terminology
+First, did you read the [[Usage Documentation]]?
 
-Also see the list of terminology in the [[Usage Documentation]].
-
-These terms are used throughout the GradeFast CLI and web interface, the GradeFast documentation, and the GradeFast source code.
+GradeFast is organized into 3 major components:
 
 - **grader** - Runs the CLI and controls the grading process (see [[Grader]])
 - **gradebook** - Stores and facilitates editing of the submissions' scores, comments, feedback, etc. (see [[GradeBook]])
