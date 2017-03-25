@@ -1,4 +1,4 @@
-Communication between the Grader and the GradeBook happens through events sent through the Event Manager. This is all handled in [events.py][events.py], which includes:
+Communication between the Grader and the GradeBook happens through events sent through the Event Manager. This is all handled in [gradefast/events.py][events.py], which includes:
 
 - `Event`: an interface for event classes
 - `EventHandler`: an interface for event handler classes
