@@ -39,6 +39,7 @@ must be provided - **NOT BOTH!**_
 
 A command structure has the following properties:
 
+ - `name` _(string; optional)_ - A title for this group of commands.
  - `folder` _(string or list; required)_ - Either a string representing a path to a relative subfolder, or a
    list of regular expressions representing possible subfolders. This becomes the new working directory for all
    sub-commands.
