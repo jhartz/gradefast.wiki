@@ -1,6 +1,6 @@
 A "Command" in GradeFast represents a command or program to run on a user's submission. Within the source code and documentation, there are 2 types of command objects:
 
-**command structure**: A list of command items and other command structures
+**command set**: A list of command items and other command sets
 
 **command item**: An actual command
 
@@ -35,23 +35,23 @@ must be provided - **NOT BOTH!**_
    with a single space before doing a diff. May cause information loss if the whitespace in the output is
    important.
 
-### Command Structure
+### Command Sets
 
-A command structure has the following properties:
+A command set has the following properties:
 
  - `name` _(string; optional)_ - A title for this group of commands.
  - `folder` _(string or list; required)_ - Either a string representing a path to a relative subfolder, or a
    list of regular expressions representing possible subfolders. This becomes the new working directory for all
    sub-commands.
- - `environment` _(dictionary; optional)_ - Environmental variables for these commands
+ - `environment` _(dictionary; optional)_ - Environmental variables for the sub-commands
  - `commands` _(list; required)_ - Commands to run in the subfolder (as a list of command items or more
-   command structures)
+   command sets)
 
 To support more flexible folder layouts, when GradeFast is running commands, every time it runs into a new
-command structure, it will prompt you to make sure that the folder it found is acceptable.
+command set, it will prompt you to make sure that the folder it found is acceptable.
 
-By default (i.e. for top-level commands), the working directory is the folder at the root of the submission
-it's running in.
+By default (i.e. for commands in the top-level command set), the working directory is the folder at the root of
+the submission it's running in.
 
 Also, each command's environment contains the following environmental variables:
 
