@@ -21,7 +21,8 @@ A command item has the following properties:
  - `input` _(string; optional)_ - Some input to use for stdin for the command. Pro-tip: Many times, it is
    easier to use shell redirection in `command` instead of providing input here.
  - `diff` _(dictionary or string; optional)_ - Something to compare the output of the command to. If a string
-   is provided, it is used as the `file` property in the dictionary (see below).
+   is provided, it is used as the `file` property in the dictionary (see below). This property is ignored for
+   background commands.
 
 If `diff` is provided and is a dictionary, it should have the following properties. _Either `file` or `command`
 must be provided - **NOT BOTH!**_
