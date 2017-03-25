@@ -30,7 +30,7 @@ This section of the YAML configuration file has miscellaneous configuration opti
 <tbody>
 
 <tr>
-<td><code>submission regex</code><br><i>string</i></td>
+<td><code>submission regex</code> (<i>string</i>)</td>
 <td>A regular expression used to match submission folder/file names
     <ul>
         <li>When starting GradeFast, you choose the folder(s) that contain the submissions you want
@@ -44,7 +44,7 @@ This section of the YAML configuration file has miscellaneous configuration opti
 </tr>
 
 <tr>
-<td><code>check zipfiles</code><br><i>boolean</i></td>
+<td><code>check zipfiles</code> (<i>boolean</i>)</td>
 <td>Whether to check if any zipfiles in the chosen folders also match <code>submission regex</code>
     <ul>
         <li>If the filename of a zipfile matches (without the trailing ".zip"), then it will be
@@ -55,7 +55,7 @@ This section of the YAML configuration file has miscellaneous configuration opti
 </tr>
 
 <tr>
-<td><code>check file extensions</code><br><i>list</i></td>
+<td><code>check file extensions</code> (<i>list</i>)</td>
 <td>Whether to check if any normal files in the chosen folders match <code>submission regex</code>
     <ul>
         <li>This property is a list of file extensions (e.g. <code>[py, java, c]</code>)</li>
@@ -68,7 +68,7 @@ This section of the YAML configuration file has miscellaneous configuration opti
 </tr>
 
 <tr>
-<td><code>save file</code><br><i>string</i></td>
+<td><code>save file</code> (<i>string</i>)</td>
 <td>The path to a file to save the grade data in, as we are processing it
     <ul>
         <li>This path is relative to the folder containing the YAML configuration file</li>
