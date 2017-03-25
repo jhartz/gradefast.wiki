@@ -26,10 +26,10 @@ dictionaries, see [[Grade Structure]].
 ## Commands
 
 The `commands` part of the YAML configuration file is composed of a list of commands to run for each
-submission. Each item represents either a command item (i.e. an actual command to run) or a command structure
+submission. Each item represents either a command item (i.e. an actual command to run) or a command set
 (i.e. a list of other command items to run, possibly in a subfolder).
 
-Each command structure and command item is represented by a dictionary. For more on the format of these
+Each command set and command item is represented by a dictionary. For more on the format of these
 dictionaries, see [[Command Structure]].
 
 ## Config
