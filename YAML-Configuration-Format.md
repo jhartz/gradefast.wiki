@@ -26,26 +26,11 @@ Each command set and command item is represented by a dictionary. For more on th
 
 This section of the YAML configuration file has miscellaneous configuration options. Unlike the others, it is not a list, but rather just a dictionary. **It is _NOT_ required, and all properties are optional.**
 
-<style>
-table.defs td:not(:last-child) {
-    vertical-align: top;
-    white-space: nowrap;
-}
-</style>
-
-<table class="defs">
-<thead>
-<tr>
-<th>Property</th>
-<th>Type</th>
-</tr>
-</thead>
-
+<table>
 <tbody>
 
 <tr>
-<td><code>submission regex</code></td>
-<td><i>string</i></td>
+<td><code>submission regex</code><br><i>string</i></td>
 <td>A regular expression used to match submission folder/file names
     <ul>
         <li>When starting GradeFast, you choose the folder(s) that contain the submissions you want
@@ -59,8 +44,7 @@ table.defs td:not(:last-child) {
 </tr>
 
 <tr>
-<td><code>check zipfiles</code></td>
-<td><i>boolean</i></td>
+<td><code>check zipfiles</code><br><i>boolean</i></td>
 <td>Whether to check if any zipfiles in the chosen folders also match <code>submission regex</code>
     <ul>
         <li>If the filename of a zipfile matches (without the trailing ".zip"), then it will be
@@ -71,8 +55,7 @@ table.defs td:not(:last-child) {
 </tr>
 
 <tr>
-<td><code>check file extensions</code></td>
-<td><i>list</i></td>
+<td><code>check file extensions</code><br><i>list</i></td>
 <td>Whether to check if any normal files in the chosen folders match <code>submission regex</code>
     <ul>
         <li>This property is a list of file extensions (e.g. <code>[py, java, c]</code>)</li>
@@ -85,8 +68,7 @@ table.defs td:not(:last-child) {
 </tr>
 
 <tr>
-<td><code>save file</code></td>
-<td><i>string</i></td>
+<td><code>save file</code><br><i>string</i></td>
 <td>The path to a file to save the grade data in, as we are processing it
     <ul>
         <li>This path is relative to the folder containing the YAML configuration file</li>
