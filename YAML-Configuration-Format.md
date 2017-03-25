@@ -26,7 +26,14 @@ Each command set and command item is represented by a dictionary. For more on th
 
 This section of the YAML configuration file has miscellaneous configuration options. Unlike the others, it is not a list, but rather just a dictionary. **It is _NOT_ required, and all properties are optional.**
 
-<table>
+<style>
+table.defs td:not(:last-child) {
+    vertical-align: top;
+    white-space: nowrap;
+}
+</style>
+
+<table class="defs">
 <thead>
 <tr>
 <th>Property</th>
