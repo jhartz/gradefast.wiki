@@ -1,6 +1,4 @@
-## Terminology
-
-These terms are used throughout the GradeFast usage documentation.
+These terms are used throughout the GradeFast usage documentation:
 
 - **GradeFast** - The name of the program
 - **assignment** - A particular lab, project, etc.
