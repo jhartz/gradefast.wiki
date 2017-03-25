@@ -56,11 +56,9 @@ the submission it's running in.
 
 Also, each command's environment contains the following environmental variables:
 
- - `SUBMISSION_DIRECTORY` - The path to the root folder for the current submission.
- - `CURRENT_DIRECTORY` - The path to the subfolder of the submission's root folder that we are working out of.
  - `SUBMISSION_NAME` - The name of the current submission.
  - `CONFIG_DIRECTORY` - The path to the folder that contains the YAML configuration file, if GradeFast is
-   running from a YAML file. (For historical reasons, this is also available as `HELPER_DIRECTORY`.)
+   running from a YAML file. (For historical reasons, this is also available as `HELPER_DIRECTORY` and `SUPPORT_DIRECTORY`.)
 
 ### Example
 
