@@ -26,3 +26,9 @@ These terms are used throughout the GradeFast CLI and web interface, the GradeFa
   feedback, etc.
   - **gradebook server** - The Python (Flask) server
   - **gradebook client** - The HTML/JavaScript web interface
+
+## Gotchyas
+
+To make GradeFast YAML configuration files more platform-agnostic, whenever specifying a file path in GradeFast, we use **forward slashes** (`/`), NEVER backslashes (`\`), *even on Windows.*
+
+The actual conversion (when calling OS-level functions) happens in [graderos.py](https://github.com/jhartz/gradefast/blob/master/gradefast/grader/graderos.py).
