@@ -1,4 +1,4 @@
-First, did you read the [[Usage Documentation]]?
+First, did you read the [[FAQ]] and the [[Usage Documentation]]?
 
 GradeFast is organized into 3 major components:
 
