@@ -56,13 +56,13 @@ It can have any of these properties:
    is also checked on startup to pick up where we left off (if possible). **NOTE: The contents of these save
    files are parsed and created by Python's [pickle](https://docs.python.org/3/library/pickle.html) library.
    _MALICIOUS FILES COULD RUN ARBITRARY CODE!_ Make sure that you trust a file before specifying it here.**
+ - `shell command` _(list)_ - A command to run to execute the command items in the "command" section. (See
+   "Commands" below for format of list.) Within the list, a list item (i.e. argument) with a value of `null`
+   will be replaced with the shell command to execute.
  - `terminal command` _(list)_ - A command to run to open a terminal/command prompt window in a certain
    directory. (See "Commands" below for format of list.) Within the list, a list item (i.e. argument) with a
    value of `null` will be replaced with the path to open. Also, the current working directory will be set to
    the directory to open.
- - `shell command` _(list)_ - A command to run to execute the command items in the "command" section. (See
-   "Commands" below for format of list.) Within the list, a list item (i.e. argument) with a value of `null`
-   will be replaced with the shell command to execute.
 
 ### Commands in the Config section
 
