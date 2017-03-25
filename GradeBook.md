@@ -2,7 +2,7 @@ The GradeFast gradebook has 2 components:
 
 ## GradeBook Server - The Python (Flask) server
 
-This is implemented in [gradefast/gradebook/gradebook.py][gradebook.py], with a little help from [gradefast/gradebook/grades.py][grades.py], which handles the actual grade calculations and generates the feedback for a submission.
+This is implemented in [gradefast/gradebook/**gradebook.py**][gradebook.py], with a little help from [gradefast/gradebook/**grades.py**][grades.py], which handles the actual grade calculations and generates the feedback for a submission.
 
 [gradebook.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/gradebook/gradebook.py
 [grades.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/gradebook/grades.py
