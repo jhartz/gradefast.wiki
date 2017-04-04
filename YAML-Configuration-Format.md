@@ -88,6 +88,18 @@ This section of the YAML configuration file has miscellaneous configuration opti
 </td>
 </tr>
 
+<tr>
+<td><code>log file</code> (<i>string</i>)</td>
+<td>The path to a file to log all output to
+    <ul>
+        <li>This path is relative to the folder containing the YAML configuration file</li>
+        <li>This is usually more effective than piping the gradefast command through
+            <code>tee</code> since it includes user input as well</li>
+        <li>If a log file already exists at this path, it is appended to (not overwritten)</li>
+    </ul>
+</td>
+</tr>
+
 </tbody>
 </table>
 
@@ -190,5 +202,7 @@ config:
   check file extensions: ["java"]
   # Save file relative to the YAML file
   save file: "yaml test.data"
+  # Log file relative to the YAML file
+  log file: "yaml test.log"
 
 ```
