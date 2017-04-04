@@ -37,6 +37,7 @@ This section of the YAML configuration file has miscellaneous configuration opti
             to grade</li>
         <li>Only folder items that match this regex are used (so you don't end up grading
             "Thumbs.db" or ".DS_Store" or "index.html")</li>
+        <li>If this isn't provided, then all folders and files are considered.</li>
         <li>The first capture group (section of the regex in parenthesis) is used as the name of
             the submission</li>
     </ul>
@@ -50,6 +51,8 @@ This section of the YAML configuration file has miscellaneous configuration opti
         <li>If the filename of a zipfile matches (without the trailing ".zip"), then it will be
             extracted to a new folder with the same name</li>
         <li>If a folder with that name already exists, then the zipfile will not be extracted</li>
+        <li>If <code>submission regex</code> is not provided, but this is, then all zipfiles in the
+            user's chosen folder are extracted and used.</li>
     </ul>
 </td>
 </tr>
@@ -63,6 +66,8 @@ This section of the YAML configuration file has miscellaneous configuration opti
             find matching files</li>
         <li>For any matching files, they are moved to a folder that matches the name of the file
             (unless such a folder already exists).</li>
+        <li>Please don't include <code>zip</code> as one of these file extensions if <code>check
+            zipfiles</code> is on; it will only make you cry.</li>
     </ul>
 </td>
 </tr>
