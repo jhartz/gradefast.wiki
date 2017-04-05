@@ -72,34 +72,6 @@ This section of the YAML configuration file has miscellaneous configuration opti
 </td>
 </tr>
 
-<tr>
-<td><code>save file</code> (<i>string</i>)</td>
-<td>The path to a file to save the grade data in, as we are processing it
-    <ul>
-        <li>This path is relative to the folder containing the YAML configuration file</li>
-        <li>If this is not provided, then no save file is created (so, if your machine crashed
-            while you're running GradeFast, you're SOL)</li>
-        <li>This path is checked on startup; if a save file already exists there, GradeFast will
-            use it so you can pick up grading where you left off</li>
-        <li>The save file is parsed by Python's
-            <a href="https://docs.python.org/3/library/pickle.html">pickle</a> library, which means
-            that <i>malicious save files could execute arbitrary code!</i></li>
-    </ul>
-</td>
-</tr>
-
-<tr>
-<td><code>log file</code> (<i>string</i>)</td>
-<td>The path to a file to log all output to
-    <ul>
-        <li>This path is relative to the folder containing the YAML configuration file</li>
-        <li>This is usually more effective than piping the gradefast command through
-            <code>tee</code> since it includes user input as well</li>
-        <li>If a log file already exists at this path, it is appended to (not overwritten)</li>
-    </ul>
-</td>
-</tr>
-
 </tbody>
 </table>
 
