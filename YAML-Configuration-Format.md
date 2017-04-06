@@ -6,7 +6,7 @@ The GradeFast YAML configuration format consists of 3 parts:
 
  - [`grades`](#Grades) - list
  - [`commands`](#Commands) - list
- - [`config`](#Config) - dictionary (optional)
+ - [`settings`](#Settings) - dictionary (optional)
 
 When writing a YAML configuration file, **never use absolute file paths!** To keep your configuration file platform-agnostic, use relative file paths, and always use forward slashes (`/`), even on Windows. For more, see the [[FAQ]].
 
@@ -22,7 +22,7 @@ The `commands` part of the YAML configuration file is composed of a list of comm
 
 Each command set and command item is represented by a dictionary. For more on the format of these dictionaries, see [[Command Structure]].
 
-## Config
+## Settings
 
 This section of the YAML configuration file has miscellaneous configuration options. Unlike the others, it is not a list, but rather just a dictionary. **It is _NOT_ required, and all properties are optional.**
 
@@ -165,16 +165,12 @@ commands:
 - name: Test Closing
   command: "echo 'All done!'"
 
-config:
+settings:
   # The regular expression to match with the folders.
   submission regex: "^[0-9]+-[0-9]+ - (.+) - .+$"
   # If anything matching zip folder isn't unzipped, unzip it
   check zipfiles: true
   # If any loose .java files are lying around, move them into folders
   check file extensions: ["java"]
-  # Save file relative to the YAML file
-  save file: "yaml test.data"
-  # Log file relative to the YAML file
-  log file: "yaml test.log"
 
 ```
