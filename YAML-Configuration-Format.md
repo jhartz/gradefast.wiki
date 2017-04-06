@@ -4,9 +4,9 @@ On this page, "list" refers to a YAML sequence collection (or array) and "dictio
 
 The GradeFast YAML configuration format consists of 3 parts:
 
- - [`grades`](#Grades) - list
- - [`commands`](#Commands) - list
- - [`settings`](#Settings) - dictionary (optional)
+ - [`grades`](#grades) - list
+ - [`commands`](#commands) - list
+ - [`settings`](#settings) - dictionary (optional)
 
 When writing a YAML configuration file, **never use absolute file paths!** To keep your configuration file platform-agnostic, use relative file paths, and always use forward slashes (`/`), even on Windows. For more, see the [[FAQ]].
 
