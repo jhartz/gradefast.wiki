@@ -16,46 +16,46 @@ source code (see [models.py](https://github.com/jhartz/gradefast/blob/master/gra
 
 A command item has the following properties:
 
- - `name` _(string; required)_ - An identifier for the command
- - `command` _(string; required)_ - The actual command to run. By default, this is parsed by the
-   operating system's default shell (`cmd` on Windows; `bash`, `sh`, etc. on other platforms), but
-   the shell can be overridden with a command-line argument when running GradeFast ("--shell").
- - `environment` _(dictionary; optional)_ - Environment variables for this command. This is used in
-   addition to any environment variables defined in parent command structures.
- - `background` _(boolean; optional)_ - Whether to run this command in the background
- - `input` or `stdin` _(string; optional)_ - Some input to use for stdin for the command. Pro-tip:
-   Many times, it is easier to use shell redirection in `command` instead of providing input here.
- - `diff` _(dictionary or string; optional)_ - Something to compare the output of the command to.
-   If a string is provided, it is used as the `file` property in the dictionary (see below). This
-   property is ignored for background commands.
+- `name` _(string; required)_ - An identifier for the command
+- `command` _(string; required)_ - The actual command to run. By default, this is parsed by the
+  operating system's default shell (`cmd` on Windows; `bash`, `sh`, etc. on other platforms), but
+  the shell can be overridden with a command-line argument when running GradeFast ("--shell").
+- `environment` _(dictionary; optional)_ - Environment variables for this command. This is used in
+  addition to any environment variables defined in parent command structures.
+- `background` _(boolean; optional)_ - Whether to run this command in the background
+- `input` or `stdin` _(string; optional)_ - Some input to use for stdin for the command. Pro-tip:
+  Many times, it is easier to use shell redirection in `command` instead of providing input here.
+- `diff` _(dictionary or string; optional)_ - Something to compare the output of the command to.
+  If a string is provided, it is used as the `file` property in the dictionary (see below). This
+  property is ignored for background commands.
 
 If `diff` is provided and is a dictionary, it should have the following properties.
 *One and only one* of `content`, `file`, `submission_file`, or `command` must be provided.
 
- - `content` _(string)_ - Content to compare the output of the command to.
- - `file` _(string)_ - A file to compare the output of the command to (relative to the YAML
-   configuration file).
- - `submission file` _(string)_ - A file to compare the output of the command to (relative to the
-   current directory that we are running the command in).
- - `command` _(string)_ - A command to run whose output is compared with the output of the "real"
-   `command`. Like the "real" `command` (above), this is run through either the operating system's
-   default shell, or the shell specified on the command line with the "--shell" argument.
+- `content` _(string)_ - Content to compare the output of the command to.
+- `file` _(string)_ - A file to compare the output of the command to (relative to the YAML
+  configuration file).
+- `submission file` _(string)_ - A file to compare the output of the command to (relative to the
+  current directory that we are running the command in).
+- `command` _(string)_ - A command to run whose output is compared with the output of the "real"
+  `command`. Like the "real" `command` (above), this is run through either the operating system's
+  default shell, or the shell specified on the command line with the "--shell" argument.
 
- - `collapse whitespace` _(boolean; optional)_ - Whether to replace repeated whitespace characters
-   in lines with a single space before doing a diff. May cause information loss if the whitespace
-   in the output is important.
+- `collapse whitespace` _(boolean; optional)_ - Whether to replace repeated whitespace characters
+  in lines with a single space before doing a diff. May cause information loss if the whitespace
+  in the output is important.
 
 ### Command Sets
 
 A command set has the following properties:
 
- - `name` _(string; optional)_ - A title for this group of commands.
- - `folder` _(string or list; optional)_ - Either a string representing a path to a relative
-   subfolder, or a list of regular expressions representing a path of subfolders. This becomes the
-   new working directory for all sub-commands.
- - `environment` _(dictionary; optional)_ - Environmental variables for the sub-commands
- - `commands` _(list; required)_ - Commands to run in the subfolder (as a list of command items or
-   more command sets)
+- `name` _(string; optional)_ - A title for this group of commands.
+- `folder` _(string or list; optional)_ - Either a string representing a path to a relative
+  subfolder, or a list of regular expressions representing a path of subfolders. This becomes the
+  new working directory for all sub-commands.
+- `environment` _(dictionary; optional)_ - Environmental variables for the sub-commands
+- `commands` _(list; required)_ - Commands to run in the subfolder (as a list of command items or
+  more command sets)
 
 To support more flexible folder layouts, when GradeFast is running commands, every time it runs
 into a new command set (including the topmost root command set), it will prompt you to make sure
@@ -66,9 +66,9 @@ the root of the submission it's running in.
 
 Also, each command's environment contains the following environmental variables:
 
- - `SUBMISSION_NAME` - The name of the current submission.
- - `CONFIG_DIRECTORY` - The path to the folder that contains the YAML configuration file. (For
-   historical reasons, this is also available as `HELPER_DIRECTORY` and `SUPPORT_DIRECTORY`.)
+- `SUBMISSION_NAME` - The name of the current submission.
+- `CONFIG_DIRECTORY` - The path to the folder that contains the YAML configuration file. (For
+  historical reasons, this is also available as `HELPER_DIRECTORY` and `SUPPORT_DIRECTORY`.)
 
 ### Example
 

@@ -10,9 +10,9 @@ YAML mapping collection (or associative array).
 
 The GradeFast YAML configuration format consists of 3 parts:
 
- - [`grades`](#grades) - list
- - [`commands`](#commands) - list
- - [`settings`](#settings) - dictionary (optional)
+- [`grades`](#grades) - list
+- [`commands`](#commands) - list
+- [`settings`](#settings) - dictionary (optional)
 
 When writing a YAML configuration file, **never use absolute file paths!** To keep your
 configuration file platform-agnostic, use relative file paths, and always use forward slashes
@@ -48,43 +48,43 @@ others, it is not a list, but rather just a dictionary.
 <tr>
 <td><code>submission regex</code> (<i>string</i>)</td>
 <td>A regular expression used to match submission folder/file names
-    <ul>
-        <li>When starting GradeFast, you choose the folder(s) that contain the submissions you want
-            to grade</li>
-        <li>Only folder items that match this regex are used (so you don't end up grading
-            "Thumbs.db" or ".DS_Store" or "index.html")</li>
-        <li>If this isn't provided, then all folders and files are considered.</li>
-        <li>The first capture group (section of the regex in parenthesis) is used as the name of
-            the submission</li>
-    </ul>
+  <ul>
+    <li>When starting GradeFast, you choose the folder(s) that contain the submissions you want to
+        grade</li>
+    <li>Only folder items that match this regex are used (so you don't end up grading "Thumbs.db"
+        or ".DS_Store" or "index.html")</li>
+    <li>If this isn't provided, then all folders and files are considered.</li>
+    <li>The first capture group (section of the regex in parenthesis) is used as the name of the
+        submission</li>
+  </ul>
 </td>
 </tr>
 
 <tr>
 <td><code>check zipfiles</code> (<i>boolean</i>)</td>
 <td>Whether to check if any zipfiles in the chosen folders also match <code>submission regex</code>
-    <ul>
-        <li>If the filename of a zipfile matches (without the trailing ".zip"), then it will be
-            extracted to a new folder with the same name</li>
-        <li>If a folder with that name already exists, then the zipfile will not be extracted</li>
-        <li>If <code>submission regex</code> is not provided, but this is, then all zipfiles in the
-            user's chosen folder are extracted and used.</li>
-    </ul>
+  <ul>
+    <li>If the filename of a zipfile matches (without the trailing ".zip"), then it will be
+        extracted to a new folder with the same name</li>
+    <li>If a folder with that name already exists, then the zipfile will not be extracted</li>
+    <li>If <code>submission regex</code> is not provided, but this is, then all zipfiles in the
+        user's chosen folder are extracted and used.</li>
+  </ul>
 </td>
 </tr>
 
 <tr>
 <td><code>check file extensions</code> (<i>list</i>)</td>
 <td>Whether to check if any normal files in the chosen folders match <code>submission regex</code>
-    <ul>
-        <li>This property is a list of file extensions (e.g. <code>[py, java, c]</code>)</li>
-        <li>Each file extension on the list is "appended" onto <code>submission regex</code> to
-            find matching files</li>
-        <li>For any matching files, they are moved to a folder that matches the name of the file
-            (unless such a folder already exists).</li>
-        <li>Please don't include <code>zip</code> as one of these file extensions if <code>check
-            zipfiles</code> is on; it will only make you cry.</li>
-    </ul>
+  <ul>
+    <li>This property is a list of file extensions (e.g. <code>[py, java, c]</code>)</li>
+    <li>Each file extension on the list is "appended" onto <code>submission regex</code> to find
+        matching files</li>
+    <li>For any matching files, they are moved to a folder that matches the name of the file
+        (unless such a folder already exists).</li>
+    <li>Please don't include <code>zip</code> as one of these file extensions if <code>check
+        zipfiles</code> is on; it will only make you cry.</li>
+  </ul>
 </td>
 </tr>
 
