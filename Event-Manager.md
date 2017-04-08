@@ -1,5 +1,6 @@
 <!--
 vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+===================================================================================================
 -->
 
 Communication between the Grader and the GradeBook happens through events sent through the Event

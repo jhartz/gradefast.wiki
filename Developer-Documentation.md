@@ -1,5 +1,6 @@
 <!--
 vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+===================================================================================================
 -->
 
 First, did you read the [[FAQ]] and the [[Usage Documentation]]?

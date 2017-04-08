@@ -1,5 +1,6 @@
 <!--
 vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+===================================================================================================
 -->
 
 A "Command" in GradeFast represents a command or program to run on a user's submission. Within the

@@ -1,5 +1,6 @@
 <!--
 vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+===================================================================================================
 -->
 
 The GradeFast gradebook has 2 components:
