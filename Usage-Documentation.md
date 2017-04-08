@@ -1,3 +1,7 @@
+<!--
+vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+-->
+
 These terms are used throughout the GradeFast usage documentation:
 
 - **GradeFast** - The name of the program

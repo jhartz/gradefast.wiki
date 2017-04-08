@@ -1,3 +1,7 @@
+<!--
+vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+-->
+
 Within the GradeFast documentation and source code, "grade section" and
 "grade score" are referenced often.
 

@@ -1,3 +1,7 @@
+<!--
+vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+-->
+
 **Welcome to the GradeFast wiki!**
 
 If you just want to use GradeFast, start with the [[FAQ]] and the [[Usage Documentation]].

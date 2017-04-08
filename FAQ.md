@@ -1,5 +1,5 @@
 <!--
-vim: colorcolumn=100:tabstop=3:shiftwidth=3:expandtab:smarttab
+vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
 -->
 
 ### How does GradeFast handle path separators?

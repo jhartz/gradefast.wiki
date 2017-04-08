@@ -1,3 +1,7 @@
+<!--
+vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+-->
+
 The Grader itself ([gradefast/grader/**grader.py**][grader.py]) controls the grading process.
 
 All the CLI interaction happens through [IOChannels](https://github.com/jhartz/iochannels).

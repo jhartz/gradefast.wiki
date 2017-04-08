@@ -1,3 +1,7 @@
+<!--
+vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
+-->
+
 GradeFast uses a YAML configuration format to determine how to grade each submission for a
 particular assignment.
 
