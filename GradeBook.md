@@ -2,16 +2,20 @@ The GradeFast gradebook has 2 components:
 
 ## GradeBook Server - The Python (Flask) server
 
-This is implemented in [gradefast/gradebook/**gradebook.py**][gradebook.py], with a little help from [gradefast/gradebook/**grades.py**][grades.py], which handles the actual grade calculations and generates the feedback for a submission.
+This is implemented in [gradefast/gradebook/**gradebook.py**][gradebook.py], with a little help
+from [gradefast/gradebook/**grades.py**][grades.py], which handles the actual grade calculations
+and generates the feedback for a submission.
 
 [gradebook.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/gradebook/gradebook.py
 [grades.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/gradebook/grades.py
 
 ## GradeBook Client - The HTML/JavaScript web interface
 
-The gradebook client is implemented using [React]. All of its source code is in the [gradefast/gradebook/static/][static] folder.
+The gradebook client is implemented using [React]. All of its source code is in the
+[gradefast/gradebook/static/][static] folder.
 
-Each client is assigned a unique client ID, which the client knows from the start because it is written directly into its HTML (see the [client HTML template]).
+Each client is assigned a unique client ID, which the client knows from the start because it is
+written directly into its HTML (see the [client HTML template]).
 
 [React]: https://facebook.github.io/react/
 [static]: https://github.com/jhartz/gradefast/tree/master/gradefast/gradebook/static
@@ -19,7 +23,9 @@ Each client is assigned a unique client ID, which the client knows from the star
 
 ### Communication
 
-The server and client communicate through a mixture of AJAX requests and HTML5 [Server-Sent Events] (the "events stream", or "client updates" to avoid confusion with the [[Event Manager]] that handles communication between the Grader and the GradeBook).
+The server and client communicate through a mixture of AJAX requests and HTML5 [Server-Sent Events]
+(the "events stream", or "client updates" to avoid confusion with the [[Event Manager]] that
+handles communication between the Grader and the GradeBook).
 
 - Server-to-Client: Uses the events stream (client updates)
 - Client-to-Server: Uses AJAX requests

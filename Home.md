@@ -2,4 +2,6 @@
 
 If you just want to use GradeFast, start with the [[FAQ]] and the [[Usage Documentation]].
 
-If you want to help develop GradeFast, first make sure that you have read through the [[FAQ]] and understand the [[Usage Documentation]], then take a look at the [[Developer Documentation]].
+If you want to help develop GradeFast, first make sure that you have read through the [[FAQ]] and
+understand the [[Usage Documentation]]. Then, take a look at the [[Developer Documentation]].
+

@@ -18,3 +18,4 @@ These terms are used throughout the GradeFast usage documentation:
 - **YAML file** - A file in the [YAML](http://yaml.org/) format that describes the *grade structure*, *command
   structure*, and other configuration for an assignment
   - For more on GradeFast's YAML configuration, see [[YAML Configuration Format]]
+

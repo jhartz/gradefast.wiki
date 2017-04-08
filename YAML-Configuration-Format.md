@@ -1,6 +1,8 @@
-GradeFast uses a YAML configuration format to determine how to grade each submission for a particular assignment.
+GradeFast uses a YAML configuration format to determine how to grade each submission for a
+particular assignment.
 
-On this page, "list" refers to a YAML sequence collection (or array) and "dictionary" refers to a YAML mapping collection (or associative array).
+On this page, "list" refers to a YAML sequence collection (or array) and "dictionary" refers to a
+YAML mapping collection (or associative array).
 
 The GradeFast YAML configuration format consists of 3 parts:
 
@@ -8,23 +10,33 @@ The GradeFast YAML configuration format consists of 3 parts:
  - [`commands`](#commands) - list
  - [`settings`](#settings) - dictionary (optional)
 
-When writing a YAML configuration file, **never use absolute file paths!** To keep your configuration file platform-agnostic, use relative file paths, and always use forward slashes (`/`), even on Windows. For more, see the [[FAQ]].
+When writing a YAML configuration file, **never use absolute file paths!** To keep your
+configuration file platform-agnostic, use relative file paths, and always use forward slashes
+(`/`), even on Windows. For more, see the [[FAQ]].
 
 ## Grades
 
-The `grades` part of the YAML configuration file is composed of a list of grade scores and grade sections. This means that each item in this list represents either an actual point value for the grade, or a collection of other grade items.
+The `grades` part of the YAML configuration file is composed of a list of grade scores and grade
+sections. This means that each item in this list represents either an actual point value for the
+grade, or a collection of other grade items.
 
-Each grade section and grade score is represented by a dictionary. For more on the format of these dictionaries, see [[Grade Structure]].
+Each grade section and grade score is represented by a dictionary. For more on the format of these
+dictionaries, see [[Grade Structure]].
 
 ## Commands
 
-The `commands` part of the YAML configuration file is composed of a list of commands to run for each submission. Each item represents either a command item (i.e. an actual command to run) or a command set (i.e. a list of other command items to run, possibly in a subfolder).
+The `commands` part of the YAML configuration file is composed of a list of commands to run for
+each submission. Each item represents either a command item (i.e. an actual command to run) or a
+command set (i.e. a list of other command items to run, possibly in a subfolder).
 
-Each command set and command item is represented by a dictionary. For more on the format of these dictionaries, see [[Command Structure]].
+Each command set and command item is represented by a dictionary. For more on the format of these
+dictionaries, see [[Command Structure]].
 
 ## Settings
 
-This section of the YAML configuration file has miscellaneous configuration options. Unlike the others, it is not a list, but rather just a dictionary. **It is _NOT_ required, and all properties are optional.**
+This section of the YAML configuration file has miscellaneous configuration options. Unlike the
+others, it is not a list, but rather just a dictionary.
+**It is _NOT_ required, and all properties are optional.**
 
 <table>
 <tbody>
