@@ -24,11 +24,17 @@ A command item has the following properties:
 - `environment` _(dictionary; optional)_ - Environment variables for this command. This is used in
   addition to any environment variables defined in parent command structures.
 - `background` _(boolean; optional)_ - Whether to run this command in the background
+- `passthrough` _(boolean; optional)_ - Don't wrap the process's I/O pipes (stdin, stdout, stderr);
+  rather, let it inherit GradeFast's I/O descriptors. This means that GradeFast cannot provide
+  input to the process (`input`), GradeFast cannot check the output (`diff`), and all I/O with the
+  process will not be recorded in any logs. (This is required when using something like vim that
+  wants more control of the terminal.)
 - `input` or `stdin` _(string; optional)_ - Some input to use for stdin for the command. Pro-tip:
   Many times, it is easier to use shell redirection in `command` instead of providing input here.
+  This cannot be provided if `passthrough` is true.
 - `diff` _(dictionary or string; optional)_ - Something to compare the output of the command to.
   If a string is provided, it is used as the `file` property in the dictionary (see below). This
-  property is ignored for background commands.
+  property is ignored for background commands.  This cannot be provided if `passthrough` is true.
 
 If `diff` is provided and is a dictionary, it should have the following properties.
 *One and only one* of `content`, `file`, `submission_file`, or `command` must be provided.

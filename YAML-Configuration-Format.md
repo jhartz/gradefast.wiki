@@ -171,6 +171,7 @@ commands:
       file: "polytest-expected-output.txt"
       collapse whitespace: yes
   - name: View Code
+    passthrough: yes
     command: "vim -p poly/stu/Poly{Eval,Derive,Root}.java"
   # Run some more commands in a subfolder
   # This regex is matched against the folders in the working directory
