@@ -134,8 +134,8 @@ grades:
     # Here we have another section of grading items
     - name: "Main Method"
       points: 10
-      default points: 4
-      # These point hints are positive to add to the default point value
+      default score: 4
+      # These point hints are positive to add to the default score
       hints:
       - name: "[0] outputs 1.0"
         value: 3
