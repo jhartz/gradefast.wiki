@@ -3,6 +3,17 @@ vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
 ===================================================================================================
 -->
 
+### What terminal emulator should I use on Windows?
+
+I've had pretty good luck with PowerShell; it seems to be able to handle the output coloring
+properly (unlike `cmd`, where I usually have to use GradeFast's `--no-color` command line option
+just to make the output readable). PowerShell also handles signals (e.g. Ctrl+C) properly, unlike
+MinGW (see below).
+
+If have Git Bash installed, and you want to use it to interpret the commands from the YAMl file
+(instead of using `cmd` to interpret commands), you can use the provided file `git-bash.bat` as the
+argument for GradeFast's `--shell` command line option.
+
 ### Can I safely interrupt a submission (using Ctrl+C) while it is running?
 
 Short answer: Yes, feel free to jam out to the Ctrl+C keys when you feel the need, but be careful
@@ -17,7 +28,8 @@ GradeFast.
 **WARNING: If you're using MinGW on Windows** (or "Git Bash", which is based on MinGW), *do not use
 Ctrl+C* while running GradeFast! Because of how MinGW is implemented, this will *immediately* kill
 the GradeFast process. (If you need to cancel a currently-running command, you're better off firing
-up Process Explorer and killing the command's process from there.)
+up Process Explorer and killing the command's process from there.) If you're using `cmd` or
+PowerShell, you should be fine using Ctrl+C.
 
 Also, regardless of platform, if you are at one of the "A GradeBook client is trying to connect"
 prompts, avoid using Ctrl+C, due to issues with signals and threading.
