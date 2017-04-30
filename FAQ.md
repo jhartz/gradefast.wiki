@@ -3,10 +3,33 @@ vim: colorcolumn=100:tabstop=2:shiftwidth=2:expandtab:smarttab
 ===================================================================================================
 -->
 
+### Can I safely interrupt a submission (using Ctrl+C) while it is running?
+
+Short answer: Yes, feel free to jam out to the Ctrl+C keys when you feel the need, but be careful
+if you're on Windows.
+
+Long answer: While running GradeFast, pressing Ctrl+C does not kill GradeFast; instead, it just
+cancels the current task, and returns you to the next prompt. For example, if a command is
+currently running, Ctrl+C will cancel the command. If a command is not running, Ctrl+C will skip
+the rest of the commands in a submission, etc. It takes many presses of Ctrl+C to actually kill
+GradeFast.
+
+**WARNING: If you're using MinGW on Windows** (or "Git Bash", which is based on MinGW), *do not use
+Ctrl+C* while running GradeFast! Because of how MinGW is implemented, this will *immediately* kill
+the GradeFast process. (If you need to cancel a currently-running command, you're better off firing
+up Process Explorer and killing the command's process from there.)
+
+Also, regardless of platform, if you are at one of the "A GradeBook client is trying to connect"
+prompts, avoid using Ctrl+C, due to issues with signals and threading.
+
 ### How does GradeFast handle path separators?
 
-To make GradeFast YAML configuration files more platform-agnostic, whenever specifying a file path, GradeFast expects **forward slashes** (`/`), NEVER backslashes (`\`), *even on Windows.*
+To make GradeFast YAML configuration files more platform-agnostic, whenever specifying a file path,
+GradeFast expects **forward slashes** (`/`), NEVER backslashes (`\`), *even on Windows.*
 
-There is rarely a reason to specify an absolute path in the YAML configuration file, which means that this approach actually works well. GradeFast will automatically convert the paths to what is expected by the underlying operating system when necessary.
+There is rarely a reason to specify an absolute path in the YAML configuration file, which means
+that this approach actually works well. GradeFast will automatically convert the paths to what is
+expected by the underlying operating system when necessary.
 
-From a developer's point of view, the [[Grader]] is platform-agnostic. The actual conversion (when calling OS-level functions) is done by the appropriate subclass of GraderOS.
+From a developer's point of view, the [[Grader]] is platform-agnostic. The actual conversion (when
+calling OS-level functions) is done by the appropriate Host instance.
