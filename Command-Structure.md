@@ -27,8 +27,9 @@ A command item has the following properties:
 - `passthrough` _(boolean; optional)_ - Don't wrap the process's I/O pipes (stdin, stdout, stderr);
   rather, let it inherit GradeFast's I/O descriptors. This means that GradeFast cannot provide
   input to the process (`input`), GradeFast cannot check the output (`diff`), and all I/O with the
-  process will not be recorded in any logs. (This is required when using something like vim that
-  wants more control of the terminal.)
+  process will not be recorded in any logs. This is required when running a program like `vim` that
+  wants more control of the terminal. It is also useful when dealing with a command that produces
+  an excessively large amount of output (GradeFast's I/O wrapping can be slow in this case).
 - `input` or `stdin` _(string; optional)_ - Some input to use for stdin for the command. Pro-tip:
   Many times, it is easier to use shell redirection in `command` instead of providing input here.
   This cannot be provided if `passthrough` is true.
