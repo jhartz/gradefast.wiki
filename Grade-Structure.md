@@ -28,8 +28,8 @@ A grade score is a dictionary with the following elements:
 - `default score` _(number; optional)_ - The default score. If not provided, defaults to `points`.
 - `default comments` _(string; optional; **Markdown**)_ - Default comments for this grade score.
   If not specified, defaults to `""`.
-- `note` or `notes` _(string; optional; **Markdown**)_ - Any notes for the grader. These show up
-  in the gradebook interface, but are never added to the feedback for the student.
+- `note` or `notes` _(string or list; optional; **Markdown**)_ - Any notes for the grader. These
+  show up in the gradebook interface, but are never added to the feedback for the student.
 
 ### Grade Section
 
@@ -44,8 +44,8 @@ A grade section is a dictionary with the following elements:
   not specified, defaults to `true`.
 - `deduct percent if late` _(number; optional)_ - A value from `0` to `100` that indicates how
   much to deduct from this section if the submission is marked as late.
-- `note` or `notes` _(string; optional; **Markdown**)_ - Any notes for the grader. These show up
-  in the gradebook interface, but are never added to the feedback for the student.
+- `note` or `notes` _(string or list; optional; **Markdown**)_ - Any notes for the grader. These
+  show up in the gradebook interface, but are never added to the feedback for the student.
 
 ### Example
 
