@@ -61,6 +61,9 @@ A command set has the following properties:
 - `folder` _(string or list; optional)_ - Either a string representing a path to a relative
   subfolder, or a list of regular expressions representing a path of subfolders. This becomes the
   new working directory for all sub-commands.
+- `confirm folder` _(boolean; optional)_ - Whether to confirm the contents of the folder before
+  continuing (and allow the user to choose a different one if necessary). Defaults to   true   if a
+  `folder` is provided, or `false` otherwise.
 - `environment` _(dictionary; optional)_ - Environmental variables for the sub-commands
 - `commands` _(list; required)_ - Commands to run in the subfolder (as a list of command items or
   more command sets)
