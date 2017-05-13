@@ -11,8 +11,13 @@ This is implemented in [gradefast/gradebook/**gradebook.py**][gradebook.py], wit
 from [gradefast/gradebook/**grades.py**][grades.py], which handles the actual grade calculations
 and generates the feedback for a submission.
 
+The actual grade calculation and feedback generation is handled by `SubmissionGrade` and related
+classes from [gradefast/**grades.py**][grades.py], which is accessible through the
+`SubmissionManager` ([gradefast/**submissions.py**][submissions.py]).
+
 [gradebook.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/gradebook/gradebook.py
-[grades.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/gradebook/grades.py
+[grades.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/grades.py
+[submissions.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/submissions.py
 
 ## GradeBook Client - The HTML/JavaScript web interface
 
@@ -42,7 +47,7 @@ handles communication between the Grader and the GradeBook).
 When a new client first opens, it must authenticate itself with the server first, before it can get the keys needed to access or update data. The GradeBook server uses the [[Event Manager]] to send an `AuthRequestedEvent`, which will trigger the Grader to prompt the user doing the grading. If the user accepts, then the Grader sends an `AuthGrantedEvent` back to the GradeBook, which will then send authentication keys to the client.
 
 ```
-Client                  Server                  Grader
+Client                  Server                  User (CLI prompt)
 
       "_events" request
     --------------------->

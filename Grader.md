@@ -8,7 +8,7 @@ The Grader itself ([gradefast/grader/**grader.py**][grader.py]) controls the gra
 All the CLI interaction happens through [IOChannels](https://github.com/jhartz/iochannels).
 
 All interaction with the operating system (spawning processes, etc.) happens through the
-[hosts module][hosts.py].
+`hosts` module ([gradefast/**hosts.py**][hosts.py]).
   - `Host` class: an abstract class with several concrete implementations, allowing the user to
     interact with files and run commands on the same machine that GradeFast is running on, or
     possibly a remote machine (not implemented yet)

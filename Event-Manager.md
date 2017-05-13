@@ -10,11 +10,10 @@ Manager. This is all handled in [gradefast/**events.py**][events.py], which incl
 - `EventHandler`: an interface for event handler classes
 - `EventManager`: a class that handles registering event handlers and dispatching events
 
-Both the Grader and the GradeBook define event handlers for events that they can accept in files
-called eventhandlers.py
-([grader version][grader/eventhandlers.py]; [gradebook version][gradebook/eventhandlers.py]).
+Many classes define their own event handlers as simple functions; this is usually set up in their
+constructors. The GradeBook defines its event handlers in
+[gradefast/gradebook/**eventhandlers.py**][gradebook/eventhandlers.py].
 
 [events.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/events.py
-[grader/eventhandlers.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/grader/eventhandlers.py
 [gradebook/eventhandlers.py]: https://github.com/jhartz/gradefast/blob/master/gradefast/gradebook/eventhandlers.py
 
